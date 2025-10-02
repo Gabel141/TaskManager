@@ -1,0 +1,30 @@
+<div class="row align-items-start" style="margin: 0;">
+
+    <div class="col"></div>
+
+    <div class="col-8">
+
+        <h1 style="text-align: center; margin-top: 20px;">Tasks</h1>
+        
+        <h2>Total Tasks: {{totalTasks}}</h2> 
+
+        <table class="table table-bordered" style="margin-top: 50px">
+                <tr style="text-align: center">
+                    <th>Task Name</th>
+                    <th>Completed?</th>
+                </tr>
+                <tr *ngFor = "let task of tasks">
+                    <td>
+                        <span [ngClass]="{'strikethrough': task.isDone}">{{task.name}}</span>
+                    </td>
+                    <td style="text-align: center">
+                        <input type="checkbox" [(ngModel)]="task.isDone">
+                    </td>
+                </tr>
+            </table>
+
+    </div>
+
+    <div class="col"></div>
+
+</div>
